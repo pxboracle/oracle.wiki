@@ -1,0 +1,10 @@
+select o.OWNER,
+       o.OBJECT_NAME,
+       s.SID,
+       s.SERIAL#,
+       s.USERNAME,
+       s.MACHINE,
+       s.BLOCKING_SESSION
+  from v$locked_object l, dba_objects o, v$session s
+ where l.OBJECT_ID = o.OBJECT_ID
+   and l.SESSION_ID = s.SID
